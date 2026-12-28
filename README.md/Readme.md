@@ -9,10 +9,30 @@ https://github.com/Calvinisactive/dcit201-assignment2-php-22451692
 
 
 //HOW TO RUN EACH QUESTION
+Question 1 – Encapsulation
 
+Open the Q1-Encapsulation folder in VS Code. Open the terminal and run the program using:
+
+php index.php
+Question 2 – Inheritance
+
+Open the Q2-Inheritance folder in VS Code. Open the terminal and run the program using:
+
+php index.php
+Question 3 – Polymorphism
+
+Open the Q3-Polymorphism folder in VS Code. Open the terminal and run the program using:
+
+php index.php
+Question 4 – Abstraction
+
+Open the Q4-Abstraction folder in VS Code. Open the terminal and run the program using:
+
+php index.php
 
 
 //A COPY OF OUTPUT FOR EACH QUESTION;
+
 QUESTION 1 -Encapsulation
 
 STUDENT ACADEMIC RECORD
@@ -102,6 +122,44 @@ TOTAL FEES: GHS 10.50
 
 TESTING INVALID MOBILE MONEY NUMBER
 Error: Phone number must be 10 digits starting with 0.
+ 
+ 
+QUESION 4-ABSTRACTION
+
+
+STUDENT SCORE REPORTS
+=====================
+
+CSV REPORT
+----------
+"Student ID","Name","Course","Score"
+"12345678","Kwame Mensah","DCIT 201","85"
+"12345679","Ama Serwaa","DCIT 202","78"
+"12345680","Kofi Asante","MATH 101","92"
+
+Records: 3
+Generated on 2026-12-28
+
+MARKDOWN REPORT
+---------------
+# Student Score Report
+
+| Student ID | Name | Course | Score |
+| --- | --- | --- | --- |
+| 12345678 | Kwame Mensah | DCIT 201 | 85 |
+| 12345679 | Ama Serwaa | DCIT 202 | 78 |
+| 12345680 | Kofi Asante | MATH 101 | 92 |
+
+**Records: 3**
+
+*Generated on 2026-12-28*
+
+SAVING REPORTS
+CSV saved to: C:\Users\HP\Documents\GitHub\dcit201-assignment2-php-22451692\Q4-Abstraction/output/student_scores.csv
+Markdown saved to: C:\Users\HP\Documents\GitHub\dcit201-assignment2-php-22451692\Q4-Abstraction/output/student_scores.md
+
+TESTING ABSTRACT CLASS
+ReportExporter cannot be instantiated because it is abstract.
 
 
 //ANSWERS TO THE README QUESTIONS
@@ -152,7 +210,21 @@ What would you not need to change?
 
 I would not need to change the PaymentMethod interface or the checkout() function, provided the new class implements the required methods. I would only add the new class and include its object when creating the payment methods array.
 
+QUESION 4-ABSTRACTION
 
+Why is export() final while formatHeader() and formatRow() are abstract?
+
+The export() method is final because the main export process should remain the same for every exporter. It builds the header, processes each row and adds the footer. Making it final prevents child classes from changing this process.
+The formatHeader() and formatRow() methods are abstract because different exporters need different formatting. For example, CsvExporter separates values with commas, while MarkdownExporter arranges the data in a Markdown table. Each child class must provide its own implementation.
+
+Compare the roles of the interface, abstract class and trait.
+
+Interface: The Exportable interface defines the methods that every exporter must provide. It ensures that all exporters have export() and getFileExtension().
+
+Abstract class: ReportExporter provides shared properties and methods for the exporter classes. It also defines abstract formatting methods that the child classes must implement.
+
+Trait: Timestampable provides the reusable stamp() method. It allows classes to share functionality without needing to inherit from ano
 
 //STATEMENTS ON WHETHER AI USED OR NOT AND HOW.
 
+I used AI a little bit to assist me with this assignment. It helped me identify and correct some mistakes, understand certain concepts, and improve parts of my work. However, I completed and reviewed the assignment myself.
