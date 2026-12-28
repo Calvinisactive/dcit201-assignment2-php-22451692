@@ -52,3 +52,14 @@ $student->studentId = "87654321";
 echo "Student ID cannot be changed.\n";
 }
 
+echo "\nTESTING EMPTY NAME\n";
+
+try {
+$student->setName(" ");
+} catch (InvalidArgumentException $e) {
+echo "Empty name rejected successfully.\n";
+}
+
+} catch (InvalidArgumentException $e) {
+echo "Error: " . $e->getMessage();
+}
