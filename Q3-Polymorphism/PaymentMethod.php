@@ -1,4 +1,8 @@
 <?php
+//Calvin Tetteh Quarshie 
+// 22451692
+//Question 3: Polymorphism
+
 
 interface PaymentMethod
 {

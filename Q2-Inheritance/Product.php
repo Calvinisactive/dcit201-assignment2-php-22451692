@@ -1,3 +1,8 @@
+//Calvin Tetteh Quarshie 
+// 22451692
+//Question 2: Inheritance
+
+
 <?php
 class Product
 {
