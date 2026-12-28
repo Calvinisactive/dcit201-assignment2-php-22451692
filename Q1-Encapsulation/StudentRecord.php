@@ -1,3 +1,7 @@
+//Calvin Tetteh Quarshie 
+// 22451692
+//Question 1: Encapsulation
+
 <?php
 class StudentRecord
 {
