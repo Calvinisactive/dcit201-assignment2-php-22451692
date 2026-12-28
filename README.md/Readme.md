@@ -47,6 +47,30 @@ Student ID cannot be changed.
 TESTING EMPTY NAME
 Empty name rejected successfully.
 
+QUESTION 2- INHERITANCE
+
+CAMPUS SHOP PRODUCTS
+====================
+
+FOOD ITEMS
+Jasmine Rice 5kg (FD-001) - GHS 120.00 - Expiry Date: 2026-12-20
+Expired: Yes
+
+Milk Powder (FD-002) - GHS 85.00 - Expiry Date: 2027-06-30
+Expired: No
+
+ELECTRONIC ITEM
+Laptop (EL-001) - GHS 4,500.00 - Warranty: 12 months
+
+SMARTPHONE
+Samsung Galaxy (SP-001) - GHS 3,500.00 - Warranty: 24 months - Storage: 256GB
+
+SMARTPHONE AFTER 10% DISCOUNT
+Samsung Galaxy (SP-001) - GHS 3,150.00 - Warranty: 24 months - Storage: 256GB
+
+INHERITANCE TEST
+Is SmartPhone a Product? bool(true)
+Parent class of SmartPhone: ElectronicItem
 
 
 //ANSWERS TO THE README QUESTIONS
@@ -64,6 +88,21 @@ The $studentId is public and readonly because other parts of the program need to
 
 The $scores property is private because scores should not be accessed or changed directly from outside the class. They should only be managed through the class methods to make sure valid scores are entered.
 
+QUESTION 2- INHERITANCE
+
+Why can SmartPhone use $this->name but not $this->sku?
+
+The $name property is protected, so it can be accessed by the Product class and its child classes, including SmartPhone.
+
+The $sku property is private, so only the Product class can access it directly. SmartPhone cannot access it directly because it belongs to the parent class.
+
+However, SmartPhone can get the SKU by calling the public getSku() method inherited from Product.
+
+What happens when you try to override getSku() in FoodItem?
+
+An error occurs because getSku() is declared as a final method in the Product class.
+
+A final method cannot be overridden by a child class. This prevents child classes from changing the behaviour of that method.
 
 //STATEMENTS ON WHETHER AI USED OR NOT AND HOW.
 
