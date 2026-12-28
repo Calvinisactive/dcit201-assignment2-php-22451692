@@ -14,3 +14,15 @@ $student = new StudentRecord("12345678", " Kwame Mensah ");
 echo "Student ID: " . $student->studentId . "\n";
 echo "Student Name: " . $student->getName() . "\n\n";
 
+echo "ADDING SCORES\n";
+
+var_dump($student->addScore("DCIT 201", 85));
+var_dump($student->addScore("MATH 101", 76));
+var_dump($student->addScore("DCIT 202", 68));
+
+echo "\nTESTING INVALID SCORES\n";
+
+var_dump($student->addScore("WRONG 123", 70));
+var_dump($student->addScore("DCIT 201", 90));
+var_dump($student->addScore("DCIT 203", 105));
+
