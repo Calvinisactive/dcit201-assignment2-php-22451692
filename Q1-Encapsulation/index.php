@@ -26,3 +26,13 @@ var_dump($student->addScore("WRONG 123", 70));
 var_dump($student->addScore("DCIT 201", 90));
 var_dump($student->addScore("DCIT 203", 105));
 
+echo "\nCOURSE RESULTS\n";
+
+echo "DCIT 201 Score: " . $student->getScore("DCIT 201") . "\n";
+echo "DCIT 201 Grade: " . $student->getGrade("DCIT 201") . "\n";
+
+echo "MATH 101 Grade: " . $student->getGrade("MATH 101") . "\n";
+
+echo "\nTOTAL COURSES: " . $student->getCourseCount() . "\n";
+echo "AVERAGE: " . $student->getAverage() . "\n";
+
