@@ -53,3 +53,8 @@ $this->scores[$courseCode] = $score;
 return true;
 }
 
+public function getScore(string $courseCode): ?float
+{
+return $this->scores[$courseCode] ?? null;
+}
+
