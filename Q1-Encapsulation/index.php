@@ -36,3 +36,19 @@ echo "MATH 101 Grade: " . $student->getGrade("MATH 101") . "\n";
 echo "\nTOTAL COURSES: " . $student->getCourseCount() . "\n";
 echo "AVERAGE: " . $student->getAverage() . "\n";
 
+echo "\nTESTING PRIVATE SCORES\n";
+
+try {
+echo $student->scores;
+} catch (Error $e) {
+echo "Private scores cannot be accessed from outside.\n";
+}
+
+echo "\nTESTING READONLY STUDENT ID\n";
+
+try {
+$student->studentId = "87654321";
+} catch (Error $e) {
+echo "Student ID cannot be changed.\n";
+}
+
