@@ -58,3 +58,40 @@ public function getScore(string $courseCode): ?float
 return $this->scores[$courseCode] ?? null;
 }
 
+public function getCourseCount(): int
+{
+return count($this->scores);
+}
+
+public function getAverage(): float
+{
+if ($this->getCourseCount() === 0) {
+return 0.0;
+}
+
+return round(
+array_sum($this->scores) / $this->getCourseCount(),
+2
+);
+}
+
+public function getGrade(string $courseCode): string
+{
+if (!isset($this->scores[$courseCode])) {
+return "N/A";
+}
+
+$score = $this->scores[$courseCode];
+
+if ($score >= 80) return "A";
+if ($score >= 75) return "B+";
+if ($score >= 70) return "B";
+if ($score >= 65) return "C+";
+if ($score >= 60) return "C";
+if ($score >= 55) return "D+";
+if ($score >= 50) return "D";
+if ($score >= 45) return "E";
+
+return "F";
+}
+}
