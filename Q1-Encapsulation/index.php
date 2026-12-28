@@ -39,7 +39,7 @@ echo "AVERAGE: " . $student->getAverage() . "\n";
 echo "\nTESTING PRIVATE SCORES\n";
 
 try {
-echo $student->scores;
+eval('var_dump($student->scores);');
 } catch (Error $e) {
 echo "Private scores cannot be accessed from outside.\n";
 }
@@ -47,7 +47,7 @@ echo "Private scores cannot be accessed from outside.\n";
 echo "\nTESTING READONLY STUDENT ID\n";
 
 try {
-$student->studentId = "87654321";
+eval('$student->studentId = "87654321";');
 } catch (Error $e) {
 echo "Student ID cannot be changed.\n";
 }
