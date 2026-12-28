@@ -15,3 +15,16 @@ throw new InvalidArgumentException(
 
 $this->setName($name);
 }
+public function setName(string $name): void
+{
+$name = trim($name);
+
+if ($name === '') {
+throw new InvalidArgumentException(
+"Name cannot be empty."
+);
+}
+
+$this->name = $name;
+}
+
