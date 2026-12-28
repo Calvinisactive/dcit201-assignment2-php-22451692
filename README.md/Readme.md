@@ -72,6 +72,37 @@ INHERITANCE TEST
 Is SmartPhone a Product? bool(true)
 Parent class of SmartPhone: ElectronicItem
 
+QUESTION 3-POLYMORPHISM
+
+ONLINE CHECKOUT SYSTEM
+======================
+
+Payment Method: Mobile Money (MTN)
+Amount: GHS 200.00
+Fee: GHS 2.00
+Total: GHS 202.00
+----------------------
+Payment Method: Card Payment (****3456)
+Amount: GHS 200.00
+Fee: GHS 5.00
+Total: GHS 205.00
+----------------------
+Payment Method: Cash Payment
+Amount: GHS 200.00
+Fee: GHS 0.00
+Total: GHS 200.00
+----------------------
+Payment Method: Bank Transfer (Ghana Commercial Bank)
+Amount: GHS 200.00
+Fee: GHS 3.50
+Total: GHS 203.50
+----------------------
+
+TOTAL FEES: GHS 10.50
+
+TESTING INVALID MOBILE MONEY NUMBER
+Error: Phone number must be 10 digits starting with 0.
+
 
 //ANSWERS TO THE README QUESTIONS
 
@@ -103,6 +134,25 @@ What happens when you try to override getSku() in FoodItem?
 An error occurs because getSku() is declared as a final method in the Product class.
 
 A final method cannot be overridden by a child class. This prevents child classes from changing the behaviour of that method.
+
+QUESTION 3-POLYMORPHISM
+
+How does checkout() give a different result for each object although its code never changes?
+
+The checkout() function accepts any object that implements the PaymentMethod interface.
+Each payment class has its own implementation of getName() and getFee(). When checkout() calls these methods, the correct version for that particular payment object is executed.
+For example, Mobile Money charges 1%, Card Payment charges 2.5%, Cash Payment charges no fee, and Bank Transfer charges GHS 3.50.
+This is called polymorphism because different objects respond differently to the same method calls.
+
+What would you add to support a new payment type such as a gift voucher?
+
+I would create a new GiftVoucher class that implements the PaymentMethod interface. I would then implement its getName() and getFee() methods according to the gift voucher rules.
+
+What would you not need to change?
+
+I would not need to change the PaymentMethod interface or the checkout() function, provided the new class implements the required methods. I would only add the new class and include its object when creating the payment methods array.
+
+
 
 //STATEMENTS ON WHETHER AI USED OR NOT AND HOW.
 
